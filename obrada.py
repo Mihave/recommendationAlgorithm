@@ -22,17 +22,16 @@ def matrice(website, Nu, Ng):
     A_pravi = lil_array((Nu, Ng))
     A_test = lil_array((Nu, Ng))
 
-    with open(f'data/links_{website}.txt', "r") as f:
+    with open(f'data/final_links_{website}.txt', "r") as f:
         for line in f:
-            prvi = int(line.split("\t")[0])
-            drugi = int(line.split("\t")[1])
-            
+            prvi = int(line.split(" ")[0])
+            drugi = int(line.split(" ")[1])
             S[prvi-1, drugi-1] = 1
 
-    with open(f'data/groupmemberships_{website}.txt', "r") as f:
+    with open(f'data/final_groupmemberships_{website}.txt', "r") as f:
         for line in f:
-            prvi = int(line.split("\t")[0])
-            drugi = int(line.split("\t")[1])
+            prvi = int(line.split(" ")[0])
+            drugi = int(line.split(" ")[1])
 
             A_pravi[prvi-1, drugi-1] = 1
 
@@ -41,8 +40,7 @@ def matrice(website, Nu, Ng):
             else:
                 A[prvi-1, drugi-1] = 1
 
-    if website == "orkut":
-        S = S.maximum(S.T) #u slucaju Orkuta prijateljstva nisu usmjerena, dok podaci jesu
+    S = S.maximum(S.T) #u slucaju Orkuta prijateljstva nisu usmjerena, dok podaci jesu
 
 
     return S, A, A_pravi, A_test

@@ -5,7 +5,7 @@ from scipy.sparse.linalg import svds
 
 def tKatzC(A, S, lam, beta, k):
     Nu, Ng = A.shape[0], A.shape[1]
-    C = beta * block_array([[lam*S, A], [A.T, None]])
+    C = block_array([[lam*S, A], [A.T, None]])
 
     r = beta * C.copy()
     n = C.copy()

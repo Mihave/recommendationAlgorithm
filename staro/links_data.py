@@ -1,10 +1,10 @@
-Nu = 1000
-Ng = 10000
+Nu = 500000
+Ng = 1000000
 website='orkut'
 
 w = open(f'data/links_{website}.txt', "w")
 
-with open(f'data/release-{website}-links.txt', "r") as f:
+with open(f'data/podaci/release-{website}-links.txt', "r") as f:
 
     while 1:
         c = f.readline()
@@ -14,4 +14,3 @@ with open(f'data/release-{website}-links.txt', "r") as f:
             break
         if drugi <= Nu:
             w.write(c)
-            print(prvi)

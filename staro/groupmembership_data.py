@@ -1,5 +1,5 @@
-Nu = 1000
-Ng = 10000
+Nu = 500000
+Ng = 1000000
 website='orkut'
 
 w = open(f'data/groupmemberships_{website}.txt', "w")
@@ -14,4 +14,3 @@ with open(f'data/podaci/release-{website}-groupmemberships.txt', "r") as f:
             break
         if drugi <= Ng:
             w.write(c)
-            print(prvi)

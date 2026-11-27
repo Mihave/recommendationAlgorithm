@@ -10,10 +10,12 @@ from obrada import matrice, statistika
 from modeli import tKatzC, svd
 from evaluation import pss
 
-
-Nu = 10000
-Ng = 100000
 website='orkut'
+
+if (website == "orkut"):
+    Nu = 500
+    Ng = 68888
+
 #k=25
 
 
@@ -22,8 +24,8 @@ stat = statistika(A, S)
 
 print(stat)
 
-sc = tKatzC(A, S, 0.5, 0.5, 5)
-#sc = svd(A, S, 0.5, A.T @ A, 10)
+#sc = tKatzC(A, S, 0.5, 0.5, 5)
+sc = svd(A, S, 0.5, A.T @ A, 10)
 
 
 A = A.tocsr()
