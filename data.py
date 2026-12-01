@@ -7,11 +7,11 @@ random.seed(42)
 links = f'data/links_{website}.txt'
 groupmembership = f'data/groupmemberships_{website}.txt'
 
-target_users = 500
+target_users = 5000
 min_groups_per_user = 4
 
 
-def load_graph(filepath: str) -> dict[int, set[int]]:
+def load_graph(filepath):
     r = defaultdict(set)
     with open(filepath, 'r') as f:
         for line in f:
@@ -20,14 +20,14 @@ def load_graph(filepath: str) -> dict[int, set[int]]:
             r[prvi].add(drugi)
     return r
 
-def extract_connected_subgraph(friendships: dict[int, set[int]], groupmemberships: dict[int, set[int]], target_users: int, min_groups: int) -> set[int]:
+def extract_connected_subgraph(friendships, groupmemberships, target_users, min_groups):
     valid_users = {u for u, groups in groupmemberships.items() if len(groups) >= min_groups and u in friendships}
     if len(valid_users) < target_users:
         raise ValueError("pronađeno premalo korisnika")
 
     #prvi nacin uzima korisnika s najvise prijatelja, druga uzima nasumicnog
-    prvi = max(valid_users, key= lambda u: len(friendships[u]))
-    #prvi = random.choice(list(valid_users))
+    #prvi = max(valid_users, key= lambda u: len(friendships[u]))
+    prvi = random.choice(list(valid_users))
 
     visited = {prvi}
     queue = deque([prvi])
@@ -46,7 +46,7 @@ def extract_connected_subgraph(friendships: dict[int, set[int]], groupmembership
 
     return visited
 
-def save_file(edges: list[tuple[int, int]], filepath) -> None:
+def save_file(edges, filepath):
     with open(filepath, "w") as f:
         for a, b in edges:
             f.write(f"{a} {b}\n")

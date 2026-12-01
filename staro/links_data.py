@@ -1,6 +1,6 @@
 Nu = 500000
 Ng = 1000000
-website='orkut'
+website='flickr'
 
 w = open(f'data/links_{website}.txt', "w")
 

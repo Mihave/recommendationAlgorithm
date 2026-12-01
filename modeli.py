@@ -5,7 +5,7 @@ from scipy.sparse.linalg import svds
 
 def tKatzC(A, S, lam, beta, k):
     Nu, Ng = A.shape[0], A.shape[1]
-    C = block_array([[lam*S, A], [A.T, None]])
+    C = block_array([[lam*S, A], [A.T, None]], format="csr")
 
     r = beta * C.copy()
     n = C.copy()
@@ -16,11 +16,17 @@ def tKatzC(A, S, lam, beta, k):
 
 def svd(A, S, lam, D, k):
     Nu, Ng = A.shape[0], A.shape[1]
-    C = block_array([[lam*S, A], [A.T, D]])
+    C = block_array([[lam*S, A], [A.T, D]], format="csr")
+
+    # S = Nu x Nu, A = Nu x Ng
+    #zelimo na kraju samo gornji desni kut blok matrice
+    # uzmemo gornjih Nu redaka od U i desnih Ng stupaca od vT da ne racunamo cijelu (Nu + Ng) x (Nu x Ng) matricu
 
     u, s, vT = svds(C, k)
 
-    sc = u @ np.diag(s) @ vT
+    u1 = u[:Nu, :]
+    vT1 = vT[:, Nu: Nu+Ng]
 
-    sc = csr_array(sc)
-    return sc[0:Nu, Nu:Nu+Ng]
+    sc = u1 @ np.diag(s) @ vT1
+
+    return csr_array(sc)

@@ -13,26 +13,27 @@ from evaluation import pss
 website='orkut'
 
 if (website == "orkut"):
-    Nu = 500
-    Ng = 68888
+    Nu = 5000
+    Ng = 76727
+elif (website == "flickr"):
+    Nu = 5000
+    Ng = 39867
 
 #k=25
 
-
-S, A, A_pravi, A_test = matrice(website, Nu, Ng)
-stat = statistika(A, S)
+print("radi matrice")
+S, A_pravi, A_test, A_train, A_val, A_t = matrice(website, Nu, Ng)
+stat = statistika(A_pravi, S)
 
 print(stat)
+print("radi sc matricu")
+#sc = tKatzC(A, S, 0.5, 0.5, 3)
+sc = svd(A_train, S, 0.5, A_train.T @ A_train, 10)
 
-#sc = tKatzC(A, S, 0.5, 0.5, 5)
-sc = svd(A, S, 0.5, A.T @ A, 10)
-
-
-A = A.tocsr()
-
+print("racuna info")
 sensitivity, specificity = [], []
 for k in range(5, 51, 5):
-    prec, sens, spec= pss(A, A_test, sc, k)
+    prec, sens, spec= pss(A_train, A_test, sc, k)
     sensitivity.append(sens)
     specificity.append(1-spec)
     print(k, prec*100, sens, spec)
