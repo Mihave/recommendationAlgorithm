@@ -10,9 +10,9 @@ from obrada import matrice, statistika
 from modeli import tKatzC, svd
 from evaluation import pss
 
-website='orkut'
+website='flickr'
 
-lam = 0.2
+lam = 0.1
 #beta = 0.1
 d = 90
 
