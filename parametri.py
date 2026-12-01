@@ -56,7 +56,7 @@ def tune_tKatzC(A_t, S, A_val, k=3):
 
     return best_params
 
-def tune_svd(A_t, S, A_val, D="zero", d_values=(5, 10, 20, 30, 40, 50, 60, 70, 90)):
+def tune_svd(A_t, S, A_val, D="zero", d_values=(5, 10, 20, 30, 40, 50, 60, 70, 90, 100)):
     """
     D opcije:
       - "zero": D = =
@@ -70,7 +70,7 @@ def tune_svd(A_t, S, A_val, D="zero", d_values=(5, 10, 20, 30, 40, 50, 60, 70, 9
 
     ATA = (A_t.T @ A_t) if D in ("ATA", "lam_ATA") else None
 
-    for lam in [0.1 * a for a in range(1, 11)]:
+    for lam in [0.1 * a for a in range(0, 11)]:
         if D == "zero":
             D = None
         elif D == "ATA":
@@ -103,7 +103,7 @@ def tune_svd(A_t, S, A_val, D="zero", d_values=(5, 10, 20, 30, 40, 50, 60, 70, 9
     return best_params
 
 
-website='orkut'
+website='flickr'
 
 if (website == "orkut"):
     Nu = 5000

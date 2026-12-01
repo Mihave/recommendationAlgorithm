@@ -12,6 +12,11 @@ from evaluation import pss
 
 website='orkut'
 
+lam = 0.2
+#beta = 0.1
+d = 90
+
+
 if (website == "orkut"):
     Nu = 5000
     Ng = 76727
@@ -27,20 +32,28 @@ stat = statistika(A_pravi, S)
 
 print(stat)
 print("radi sc matricu")
-#sc = tKatzC(A, S, 0.5, 0.5, 3)
-sc = svd(A_train, S, 0.5, A_train.T @ A_train, 10)
+#sc = tKatzC(A_train, S, lam, beta, 3)
+#sc = svd(A_train, S, lam, lam * A_train.T @ A_train, d)
 
 print("racuna info")
-sensitivity, specificity = [], []
-for k in range(5, 51, 5):
-    prec, sens, spec= pss(A_train, A_test, sc, k)
-    sensitivity.append(sens)
-    specificity.append(1-spec)
-    print(k, prec*100, sens, spec)
+bete, precision = [], []
+k = 50
+for beta in [1e-12, 1e-6, 1e-3, 1e-2, 1e-1, 0.5]:
+    sc = tKatzC(A_train, S, lam, beta, 3) 
+    prec, sens, spec= pss(A_train, A_test, sc.copy(), k)
+    bete.append(beta)
+    precision.append(prec)
+    print(beta, prec*100, sens, spec)
 
 fig, ax = plt.subplots()
-ax.plot(specificity, sensitivity)
-ax.set(xlabel='1-specificity', ylabel='avg sensitivity',
-       title='latent factors - Orkut')
-ax.grid()
+
+ax.plot(bete, precision, marker='o')
+ax.set_xscale('log')
+
+ax.set(
+    xlabel='beta',
+    ylabel='avg precision',
+    title='tKatz(C) - Orkut'
+)
+ax.grid(True, which="both", linestyle="--", alpha=0.6)
 plt.show()
